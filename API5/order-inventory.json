@@ -215,7 +215,7 @@
         }
       }
     },
-    "/order-inventory{order_id}/items" : {
+    "/order-inventory/{order_id}/items" : {
       "delete" : {
         "tags" : [ "order-inventory" ],
         "summary" : "Delete selected the Order's Inventories.",
