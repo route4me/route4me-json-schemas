@@ -180,7 +180,7 @@
             "content" : {
               "application/json" : {
                 "schema" : {
-                  "$ref" : "#/components/responses/NotFound"
+                  "$ref" : "#/components/schemas/Error404"
                 }
               }
             }
@@ -230,7 +230,7 @@
             "content" : {
               "application/json" : {
                 "schema" : {
-                  "$ref" : "#/components/responses/NotFound"
+                  "$ref" : "#/components/schemas/Error404"
                 }
               }
             }
@@ -279,7 +279,7 @@
             "content" : {
               "application/json" : {
                 "schema" : {
-                  "$ref" : "#/components/responses/NotFound"
+                  "$ref" : "#/components/schemas/Error404"
                 }
               }
             }
@@ -373,7 +373,7 @@
             "content" : {
               "application/json" : {
                 "schema" : {
-                  "$ref" : "#/components/responses/NotFound"
+                  "$ref" : "#/components/schemas/Error404"
                 }
               }
             }
