@@ -1490,7 +1490,10 @@
             "type" : "array",
             "example" : [ [ -60.45621871948242, -113.01704406738281 ], [ -60.45604705810547, -113.0167007446289 ] ],
             "items" : {
-              "type" : "number"
+              "type" : "array",
+              "items" : {
+                "type" : "number"
+              }
             }
           },
           "address_count" : {
