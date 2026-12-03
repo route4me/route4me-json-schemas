@@ -38,7 +38,7 @@
           }
         },
         "security" : [ {
-          "APIKeyHeaderParam" : [ ]
+          "APIKeyQueryParam" : [ ]
         } ]
       },
       "post" : {
