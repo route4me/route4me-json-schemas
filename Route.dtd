@@ -1,6 +1,6 @@
 {
 	"$schema": "http://json-schema.org/draft-04/schema#",
-	"id": "https://github.com/route4me/route4me-json-schemas/blob/master/Route.dtd",
+	"id": "https://raw.githubusercontent.com/route4me/route4me-json-schemas/master/Route.dtd",
 	"type": "object",
 	"title": "Route",
 	"properties": {
@@ -222,23 +222,23 @@
 		},
 		"parameters": {
 		    "type": "object",
-		    "$ref": "https://github.com/route4me/route4me-json-schemas/blob/master/RouteParameters.dtd",
+		    "$ref": "https://raw.githubusercontent.com/route4me/route4me-json-schemas/master/RouteParameters.dtd",
 			"description": "Route parameters"
 		},
 		"addresses": {
 			"type": "array",
-			"items": {"$ref": "https://github.com/route4me/route4me-json-schemas/blob/master/Address.dtd"},
+			"items": {"$ref": "https://raw.githubusercontent.com/route4me/route4me-json-schemas/master/Address.dtd"},
 			"title": "Addresses"
 		},
-		"links": {"$ref": "https://github.com/route4me/route4me-json-schemas/blob/master/Link.dtd"},
+		"links": {"$ref": "https://raw.githubusercontent.com/route4me/route4me-json-schemas/master/Link.dtd"},
 		"notes": {
 			"type": "array",
-			"items": {"$ref": "https://github.com/route4me/route4me-json-schemas/blob/master/note.dtd"},
+			"items": {"$ref": "https://raw.githubusercontent.com/route4me/route4me-json-schemas/master/note.dtd"},
 			"title": "Notes"
 		},
 		"vehicle": {
 			"type": "object",
-			"$ref": "https://github.com/route4me/route4me-json-schemas/blob/master/Vehicle_V4.dtd"
+			"$ref": "https://raw.githubusercontent.com/route4me/route4me-json-schemas/master/Vehicle_V4.dtd"
 		},
 		"member_config_storage": {
 			"type": "object",
@@ -258,13 +258,13 @@
 		},
 		"tracking_history": {
 			"type": "array",
-			"items": {"$ref": "https://github.com/route4me/route4me-json-schemas/blob/master/TrackingHistory_packet.dtd"},
+			"items": {"$ref": "https://raw.githubusercontent.com/route4me/route4me-json-schemas/master/TrackingHistory_packet.dtd"},
 			"title": "Tracking History",
 			"description": "A collection of device tracking data with coordinates, speed, and timestamps"
 		},
 		"original_route": {
 			"type": "object",
-			"$ref": "https://github.com/route4me/route4me-json-schemas/blob/master/Route.dtd",
+			"$ref": "https://raw.githubusercontent.com/route4me/route4me-json-schemas/master/Route.dtd",
 			"title": "Original Route",
 			"description": "Original route"
 		},

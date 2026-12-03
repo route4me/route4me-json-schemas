@@ -1,6 +1,6 @@
 {
 	"$schema": "http://json-schema.org/draft-04/schema#",
-	"id": "https://github.com/route4me/route4me-json-schemas/blob/master/Telematics/Telematics_vehicle_location.dtd",
+	"id": "https://raw.githubusercontent.com/route4me/route4me-json-schemas/master/Telematics/Telematics_vehicle_location.dtd",
 	"title": "Telematics Vehicle Location",
 	"description": "Vehicle location parameters returned by the endpoint - https://production-api-telematics.route4me.com/api/connections/{connection_token}/vehicles/locations",
 	"type": "array",

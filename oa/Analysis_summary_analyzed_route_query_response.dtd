@@ -1,18 +1,18 @@
 {
 	"$schema": "http://json-schema.org/draft-04/schema#",
-	"id": "https://github.com/route4me/route4me-json-schemas/blob/master/oa/Analysis_summary_analyzed_route_query_response.dtd",
+	"id": "https://raw.githubusercontent.com/route4me/route4me-json-schemas/master/oa/Analysis_summary_analyzed_route_query_response.dtd",
 	"title": "Summary of Analyzed Route",
 	"description": "Response JSON schema for detailed analysis summary by analysis route id from OA. Endpoint: https://oa.route4me.com/api/v1/analysis/route/{analyzed_route_id}",
 	"type": "object",
 	"properties": {
 		"statistics": {
 			"type": "object",
-			"$ref": "https://github.com/route4me/route4me-json-schemas/blob/master/oa/Statistics.dtd",
+			"$ref": "https://raw.githubusercontent.com/route4me/route4me-json-schemas/master/oa/Statistics.dtd",
 			"title": "Statistics"
 		},
 		"assumptions": {
 			"type": "object",
-			"$ref": "https://github.com/route4me/route4me-json-schemas/blob/master/oa/Assumptions.dtd",
+			"$ref": "https://raw.githubusercontent.com/route4me/route4me-json-schemas/master/oa/Assumptions.dtd",
 			"title": "Assumptions for optimization"
 		},
 		"aggregate_analysis_summary": {
@@ -21,13 +21,13 @@
 				"optimization_scenarios": {
 					"type": "array",
 					"items": {
-						"$ref": "https://github.com/route4me/route4me-json-schemas/blob/master/oa/Optimization_scenario.dtd"
+						"$ref": "https://raw.githubusercontent.com/route4me/route4me-json-schemas/master/oa/Optimization_scenario.dtd"
 					}
 				},
 				"detailed_routes_analysis": {
 					"type": "array",
 					"items": {
-						"$ref": "https://github.com/route4me/route4me-json-schemas/blob/master/oa/Detailed_routes_analysis_response.dtd"
+						"$ref": "https://raw.githubusercontent.com/route4me/route4me-json-schemas/master/oa/Detailed_routes_analysis_response.dtd"
 					}
 				},
 				"export_all_link": {
@@ -84,7 +84,7 @@
 		},
 		"savings_summary": {
 			"type": "object",
-			"$ref": "https://github.com/route4me/route4me-json-schemas/blob/master/oa/Savings_summary.dtd"
+			"$ref": "https://raw.githubusercontent.com/route4me/route4me-json-schemas/master/oa/Savings_summary.dtd"
 		},
 		"metadata": {
 			"type": "object",

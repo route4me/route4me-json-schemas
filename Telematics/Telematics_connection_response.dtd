@@ -1,6 +1,6 @@
 {
 	"$schema": "http://json-schema.org/draft-04/schema#",
-	"id": "https://github.com/route4me/route4me-json-schemas/blob/master/Telematics/Telematics_connection_response.dtd",
+	"id": "https://raw.githubusercontent.com/route4me/route4me-json-schemas/master/Telematics/Telematics_connection_response.dtd",
 	"title": "Telematics connection",
 	"description": "Parameters for getting telematics connections accounts. Endpoint - https://production-api-telematics.route4me.com/api/connections",
 	"type": "object",

@@ -1,6 +1,6 @@
 {
 	"$schema": "http://json-schema.org/draft-04/schema#",
-	"id": "https://github.com/route4me/route4me-json-schemas/blob/master/oa/Report_settings_get_response.dtd",
+	"id": "https://raw.githubusercontent.com/route4me/route4me-json-schemas/master/oa/Report_settings_get_response.dtd",
 	"title": "Get Report Settings Response",
 	"description": "Response for getting the report settings. Post. Endpoint: https://api.route4me.com/api/v1/report/settings/",
 	"type": "object",
@@ -26,7 +26,7 @@
 		},
 		"settings": {
 			"type": "object",
-			"$ref": "https://github.com/route4me/route4me-json-schemas/blob/master/oa/Report_settings.dtd"
+			"$ref": "https://raw.githubusercontent.com/route4me/route4me-json-schemas/master/oa/Report_settings.dtd"
 		},
 		"settings_id": {
 			"type": "string",

@@ -1,6 +1,6 @@
 {
 	"$schema": "http://json-schema.org/draft-04/schema#",
-	"id": "https://github.com/route4me/route4me-json-schemas/blob/master/VehicleTrackResponseV5.dtd",
+	"id": "https://raw.githubusercontent.com/route4me/route4me-json-schemas/master/VehicleTrackResponseV5.dtd",
 	"title": "Vehicle Track Response V5",
 	"type": "object",
 	"description": "Response of the vehicle track request. Endpoint: https://wh.route4me.com/modules/api/v5.0/vehicles/{vehicle_id}/track",
