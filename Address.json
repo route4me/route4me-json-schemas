@@ -449,11 +449,11 @@
 			"description": "JSON string representation of the custom fields"
 		},
 		"custom_fields_config": {
-			"type": "object",
+			"type": ["object", "null"],
 			"nullable": true,
 			"additionalProperties": {"type": "string"},
 			"title": "Custom fields configuration",
-			"description": "Configuration of the custom fields"
+			"description": "Configuration for this address's custom fields. Returned as an object with string values, or null when no configuration is supplied."
 		},
 		"custom_fields_config_str_json": {
 			"type": "string",
