@@ -1,6 +1,6 @@
 {
 	"$schema": "http://json-schema.org/draft-04/schema#",
-	"id": "https://github.com/route4me/route4me-json-schemas/blob/master/RouteAddressStatus.dtd",
+	"id": "https://raw.githubusercontent.com/route4me/route4me-json-schemas/master/RouteAddressStatus.dtd",
 	"type": "object",
 	"title": "Route Address Status",
 	"description": "Json schema for the Route Address Status object. V5. Endpoint: https://wh.route4me.com/modules/api/v5.0/route-stop-status",

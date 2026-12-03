@@ -629,7 +629,7 @@
             "type" : "integer"
           },
           "parameters" : {
-            "$ref" : "https://github.com/route4me/route4me-json-schemas/blob/master/RouteParameters.dtd"
+            "$ref" : "https://raw.githubusercontent.com/route4me/route4me-json-schemas/master/RouteParameters.dtd"
           },
           "sent_to_background" : {
             "type" : "boolean"
@@ -637,19 +637,19 @@
           "addresses" : {
             "type" : "array",
             "items" : {
-              "$ref" : "https://github.com/route4me/route4me-json-schemas/blob/master/Address.dtd"
+              "$ref" : "https://raw.githubusercontent.com/route4me/route4me-json-schemas/master/Address.dtd"
             }
           },
           "routes" : {
             "type" : "array",
             "items" : {
-              "$ref" : "https://github.com/route4me/route4me-json-schemas/blob/master/DataObjectRoute.dtd"
+              "$ref" : "https://raw.githubusercontent.com/route4me/route4me-json-schemas/master/DataObjectRoute.dtd"
             }
           },
           "links" : {
             "type" : "array",
             "items" : {
-              "$ref" : "https://github.com/route4me/route4me-json-schemas/blob/master/Links.dtd"
+              "$ref" : "https://raw.githubusercontent.com/route4me/route4me-json-schemas/master/Links.dtd"
             }
           }
         }

@@ -1,6 +1,6 @@
 {
 	"$schema": "http://json-schema.org/draft-04/schema#",
-	"id": "https://github.com/route4me/route4me-json-schemas/blob/master/Telematics/Telematics_register_vendor_account.dtd",
+	"id": "https://raw.githubusercontent.com/route4me/route4me-json-schemas/master/Telematics/Telematics_register_vendor_account.dtd",
 	"title": "Telematics Register Vendor's Account",
 	"description": "Parameters returned after successfull registering of the Telematics vendor's account. Endpoint - https://production-api-telematics.route4me.com/api/",
 	"type": "object",

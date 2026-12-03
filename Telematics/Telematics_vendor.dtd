@@ -1,6 +1,6 @@
 {
 	"$schema": "http://json-schema.org/draft-04/schema#",
-	"id": "https://github.com/route4me/route4me-json-schemas/blob/master/Telematics/Telematics_vendor.dtd",
+	"id": "https://raw.githubusercontent.com/route4me/route4me-json-schemas/master/Telematics/Telematics_vendor.dtd",
 	"title": "Telematics Vendor",
 	"description": "Vendor's parameters returned by the endpoint - https://production-api-telematics.route4me.com/api/vendors",
 	"type": "object",

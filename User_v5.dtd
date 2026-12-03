@@ -1,6 +1,6 @@
 {
 	"$schema": "http://json-schema.org/draft-04/schema#",
-	"id": "https://github.com/route4me/route4me-json-schemas/blob/master/User_v5.dtd",
+	"id": "https://raw.githubusercontent.com/route4me/route4me-json-schemas/master/User_v5.dtd",
 	"title": "User (v5)",
 	"type": "object",
 	"description": "The JSON schema for a user object. url: https://wh.route4me.com/modules/api/v5.0/team/users",

@@ -1,6 +1,6 @@
 {
 	"$schema": "http://json-schema.org/draft-04/schema#",
-	"id": "https://github.com/route4me/route4me-json-schemas/blob/master/VehicleCapacityProfilePageConfigV5.dtd",
+	"id": "https://raw.githubusercontent.com/route4me/route4me-json-schemas/master/VehicleCapacityProfilePageConfigV5.dtd",
 	"title": "Vehicle Capacity Profile Page Configuration V5",
 	"type": "object",
 	"description": "Configuration of the vehicle capacity profile page (unit user-friendly formats). Endpoint: https://wh.route4me.com/modules/api/v5.0/vehicle-capacity-profiles/page/config",

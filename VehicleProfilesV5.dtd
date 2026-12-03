@@ -1,6 +1,6 @@
 {
 	"$schema": "http://json-schema.org/draft-04/schema#",
-	"id": "https://github.com/route4me/route4me-json-schemas/blob/master/VehicleProfilesV5.dtd",
+	"id": "https://raw.githubusercontent.com/route4me/route4me-json-schemas/master/VehicleProfilesV5.dtd",
 	"title": "Vehicle Profiles V5",
 	"description": "The JSON schema for the response of a Vehicle profiles request. Endpoint: https://wh.route4me.com/modules/api/v5.0/vehicle-profiles",
 	"oneOf": [
