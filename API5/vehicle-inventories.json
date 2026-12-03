@@ -723,7 +723,7 @@
             },
             "order_custom_data" : {
               "type" : "array",
-              "example" : "{\"external_order_id\":1232}",
+              "example" : [ "{\"external_order_id\":1232}" ],
               "items" : {
                 "type" : "string"
               }
@@ -757,7 +757,7 @@
           },
           "order_custom_data" : {
             "type" : "array",
-            "example" : "{\"external_order_id\":1323,\"extra_package\":\"yes\"}",
+            "example" : [ "{\"external_order_id\":1323,\"extra_package\":\"yes\"}" ],
             "items" : {
               "type" : "string"
             }
