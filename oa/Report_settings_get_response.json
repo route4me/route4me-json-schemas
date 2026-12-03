@@ -10,7 +10,10 @@
 			"title": "Created At",
 			"description": "When the report settings was created"
 		},
-		"description": "Description of the report settings",
+		"description": {
+			"type": "string",
+			"description": "Description of the report settings"
+		},
 		"report_settings": {
 			"type": "object",
 			"properties": {
