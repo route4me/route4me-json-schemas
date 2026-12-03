@@ -20,3 +20,6 @@ class VehicleExecuteTests(unittest.TestCase):
 			validator.validate({"vehicle_ids": [payload["vehicle_id"]], "lat": 40.73, "lng": -73.93})
 		with self.assertRaises(ValidationError):
 			validator.validate(dict(payload, vehicle_id=123))
+		# Vehicle searches retain their existing plural ID list.
+		search = document["components"]["schemas"]["VehiclesSearchRequest"]
+		Draft4Validator(search).validate({"vehicle_ids": [payload["vehicle_id"]], "lat": 40.73, "lng": -73.93})

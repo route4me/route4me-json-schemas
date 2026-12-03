@@ -2397,7 +2397,7 @@
           }
         },
         "required": [
-          "vehicle_id",
+          "vehicle_ids",
           "lat",
           "lng"
         ]
@@ -2423,7 +2423,7 @@
           }
         },
         "required": [
-          "vehicle_ids",
+          "vehicle_id",
           "lat",
           "lng"
         ]
