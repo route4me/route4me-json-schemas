@@ -80,7 +80,7 @@
           "style" : "form",
           "explode" : true,
           "schema" : {
-            "type" : "boolean"
+            "type" : "integer"
           }
         }, {
           "name" : "end_date",
@@ -90,7 +90,7 @@
           "style" : "form",
           "explode" : true,
           "schema" : {
-            "type" : "boolean"
+            "type" : "integer"
           }
         }, {
           "name" : "show_cd",
@@ -262,7 +262,7 @@
           "style" : "form",
           "explode" : true,
           "schema" : {
-            "type" : "boolean"
+            "type" : "integer"
           }
         }, {
           "name" : "end_date",
@@ -272,7 +272,7 @@
           "style" : "form",
           "explode" : true,
           "schema" : {
-            "type" : "boolean"
+            "type" : "integer"
           }
         }, {
           "name" : "show_cd",
@@ -644,7 +644,7 @@
         "style" : "form",
         "explode" : true,
         "schema" : {
-          "type" : "boolean"
+          "type" : "integer"
         }
       },
       "endDateParam" : {
@@ -655,7 +655,7 @@
         "style" : "form",
         "explode" : true,
         "schema" : {
-          "type" : "boolean"
+          "type" : "integer"
         }
       },
       "showCdParam" : {
