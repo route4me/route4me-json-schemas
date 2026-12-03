@@ -106,17 +106,17 @@
                     "description": "Unique ID of an user created an activity"
                 },
                 "member_first_name": {
-                    "type": "integer",
+                    "type": "string",
                     "title": "Member first name",
                     "description": "First name of an user created an activity"
                 },
                 "member_last_name": {
-                    "type": "integer",
+                    "type": "string",
                     "title": "Member last name",
                     "description": "Last name of an user created an activity"
                 },
                 "member_email": {
-                    "type": "integer",
+                    "type": "string",
                     "title": "Member email",
                     "description": "Email of an user created an activity"
                 }
