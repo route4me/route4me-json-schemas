@@ -284,13 +284,7 @@
         "description": "Get the vehicle track by specifying the path parameter ID.",
         "parameters": [
           {
-            "in": "path",
-            "name": "Id",
-            "required": true,
-            "description": "Vehicle Profile ID.",
-            "schema": {
-              "type": "integer"
-            }
+            "$ref": "#/components/parameters/idParam"
           },
           {
             "in": "query",
