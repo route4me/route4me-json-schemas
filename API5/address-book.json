@@ -109,7 +109,7 @@
             "content" : {
               "application/json" : {
                 "schema" : {
-                  "$ref" : "#/components/responses/InvalidValue"
+                  "$ref" : "#/components/schemas/Error406"
                 }
               }
             }
