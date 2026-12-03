@@ -12,8 +12,10 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class ReportSettingsTests(unittest.TestCase):
 	def test_create_and_get_responses(self):
-		settings = json.loads((ROOT / "oa/Report_settings.json").read_text())
-		registry = Registry().with_resource(settings["id"], Resource.from_contents(settings, default_specification=DRAFT4))
+		registry = Registry()
+		for extension in ("json", "dtd"):
+			settings = json.loads((ROOT / f"oa/Report_settings.{extension}").read_text())
+			registry = registry.with_resource(settings["id"], Resource.from_contents(settings, default_specification=DRAFT4))
 		for operation in ("create", "get"):
 			for extension in ("json", "dtd"):
 				with self.subTest(operation=operation, extension=extension):
