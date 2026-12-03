@@ -300,8 +300,7 @@
 			"description": "Required skills of a driver"
 		},
 		"additional_status": {
-			"type": "string",
-			"nullable": true,
+			"type": ["string", "null"],
 			"title": "Additional Status",
 			"description": "Additional Status of the address"
 		},
