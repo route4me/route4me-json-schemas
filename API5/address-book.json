@@ -1653,7 +1653,10 @@
         "description" : "You can sort the results using the specified fields: * address_1 * address_alias * first_name * last_name * address_phone_number * address_email * address_group * in_route_count * visited_count * last_visited_timestamp * last_routed_timestamp\n",
         "example" : [ [ "address_1", "desc" ], [ "address_alias", "desc" ], [ "first_name", "asc" ] ],
         "items" : {
-          "type" : "string"
+          "type" : "array",
+          "items" : {
+            "type" : "string"
+          }
         }
       },
       "RequestBodyAll" : {
