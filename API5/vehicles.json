@@ -769,10 +769,13 @@
               "type": "array",
               "items": {
                 "type": "object",
-                "items": {
-                  "type": "string",
-                  "example": "F8693EF78B67C5339FF6F490D4FC8E87"
-                }
+                "properties": {
+                  "vehicle_id": {
+                    "type": "string",
+                    "example": "F8693EF78B67C5339FF6F490D4FC8E87"
+                  }
+                },
+                "required": ["vehicle_id"]
               }
             }
           }
