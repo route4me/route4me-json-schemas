@@ -1198,7 +1198,7 @@
             }
           },
           "500" : {
-            "description" : "Job ended with success.",
+            "description" : "Job failed with an internal server error.",
             "content" : {
               "application/json" : {
                 "schema" : {
