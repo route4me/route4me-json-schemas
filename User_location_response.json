@@ -1,10 +1,10 @@
 {
 	"title": "User Location Response",
-	"type": "object",
+	"type": "array",
 	"description": "End point: https://api.route4me.com/api/track/view_user_locations.php",
-	"properties": {
-		"type": "array",
-		"items": {
+	"items": {
+		"type": "object",
+		"properties": {
 			"member_data": {
 				"type": "object",
 				"title": "Member Data",
