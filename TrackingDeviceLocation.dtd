@@ -46,7 +46,7 @@
 										"steps": {
 											"type": "array",
 											"items": {
-												"item": "object"
+												"type": "object"
 											}
 										},
 										"distance": {
