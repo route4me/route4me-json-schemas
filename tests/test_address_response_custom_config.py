@@ -16,6 +16,11 @@ class AddressResponseCustomConfigTests(unittest.TestCase):
 				validator = Draft4Validator(schema)
 				validator.validate({"route_destination_id": 123})
 				validator.validate({"custom_fields_config": None, "custom_fields_config_str_json": "null"})
+				validator.validate({
+					"custom_fields": {"Delivery instructions": "Use side entrance"},
+					"custom_fields_config": None,
+					"custom_fields_config_str_json": "null",
+				})
 				for config in ({}, {"example-key": "example-value"}):
 					validator.validate({"custom_fields_config": config})
 				for value, path in (([], ["custom_fields_config"]), ({"example-key": 1}, ["custom_fields_config", "example-key"])):

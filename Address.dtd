@@ -455,13 +455,13 @@
 			"nullable": true,
 			"additionalProperties": {"type": "string"},
 			"title": "Custom fields configuration",
-			"description": "Configuration for this address's custom fields. Returned as an object with string values, or null when no configuration is supplied."
+			"description": "Configuration for this address's custom fields, returned as an object with string values or null. Read custom_fields for the field values, which can be populated even when custom_fields_config is null."
 		},
 		"custom_fields_config_str_json": {
 			"type": "string",
 			"nullable": true,
 			"title": "Custom fields config JSON string",
-			"description": "JSON string representation of the custom fields configuration"
+			"description": "JSON string representation of custom_fields_config. For example, the string \"null\" can accompany a null custom_fields_config."
 		},
 		"notes": {
 			"type": "array",
