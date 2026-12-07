@@ -230,7 +230,7 @@
 			"items": {"$ref": "https://raw.githubusercontent.com/route4me/route4me-json-schemas/master/Address.dtd"},
 			"title": "Addresses"
 		},
-		"links": {"$ref": "https://raw.githubusercontent.com/route4me/route4me-json-schemas/master/Link.dtd"},
+		"links": {"$ref": "https://raw.githubusercontent.com/route4me/route4me-json-schemas/master/Links.dtd"},
 		"notes": {
 			"type": "array",
 			"items": {"$ref": "https://raw.githubusercontent.com/route4me/route4me-json-schemas/master/note.dtd"},
@@ -258,7 +258,7 @@
 		},
 		"tracking_history": {
 			"type": "array",
-			"items": {"$ref": "https://raw.githubusercontent.com/route4me/route4me-json-schemas/master/TrackingHistory_packet.dtd"},
+			"items": {"$ref": "https://raw.githubusercontent.com/route4me/route4me-json-schemas/master/TrackingHistory.dtd"},
 			"title": "Tracking History",
 			"description": "A collection of device tracking data with coordinates, speed, and timestamps"
 		},

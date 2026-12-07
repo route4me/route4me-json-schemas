@@ -31,13 +31,20 @@ class SchemaReferenceTests(unittest.TestCase):
 				with self.subTest(path=str(path.relative_to(ROOT))):
 					self.assertIsNone(pattern.search(path.read_text()))
 
-	def test_nested_order_and_address_references_offline(self):
+	def test_nested_consumer_references_offline(self):
 		registry = Registry(retrieve=retrieve_local_schema)
 		cases = (
 			("Orders_response", {"results": [{"order_id": 123}]}, {"results": [{"order_id": "invalid"}]}),
 			("Avoidance_zone", {"orders": [{"order_id": 123}]}, {"orders": [{"order_id": "invalid"}]}),
 			("HybridDepots", {"new_depots": [{"lat": 37.7749, "lng": -122.4194}]}, {"new_depots": [{"lat": "invalid"}]}),
 			("Route", {"addresses": [{"lat": 37.7749}], "original_route": {"addresses": [{"lat": 0}]}}, {"original_route": {"addresses": [{"lat": "invalid"}]}}),
+			("Route", {"links": {"view": "/route"}}, {"links": {"view": 4}}),
+			("Route", {"tracking_history": [{"m": 12}]}, {"tracking_history": [{"m": "invalid"}]}),
+			(
+				"oa/User_telematics_vendor_update",
+				{"vendor_id": "7", "payload": {"is_active": True}},
+				{"vendor_id": "7", "payload": {"is_active": "yes"}},
+			),
 		)
 		for name, valid, invalid in cases:
 			for extension in ("json", "dtd"):
