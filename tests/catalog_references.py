@@ -2,7 +2,7 @@
 
 from dataclasses import dataclass, field
 import re
-from urllib.parse import quote, unquote, urldefrag, urljoin
+from urllib.parse import quote, unquote, urldefrag, urljoin, urlsplit
 
 
 RAW_BASE = "https://raw.githubusercontent.com/route4me/route4me-json-schemas/master/"
@@ -124,10 +124,10 @@ def check_catalog_references(documents):
 		for suffix, child in schema_children(node):
 			walk_schema(child, path, (*location, *suffix), scope, dialect)
 
-	def walk_openapi(node, path, location, scope, modern):
+	def walk_openapi(node, path, location, scope, modern, named_examples):
 		if isinstance(node, list):
 			for index, child in enumerate(node):
-				walk_openapi(child, path, (*location, index), scope, modern)
+				walk_openapi(child, path, (*location, index), scope, modern, named_examples)
 		elif isinstance(node, dict):
 			add_reference(node, path, location, scope, False)
 			for key, child in node.items():
@@ -139,25 +139,35 @@ def check_catalog_references(documents):
 					if isinstance(child, dict):
 						for name, schema in child.items():
 							walk_schema(schema, path, (*location, key, name), scope, "modern" if modern else "openapi3")
-				elif key == "examples" and isinstance(child, dict):
+				elif key == "examples":
 					# Named OpenAPI examples may be Reference Objects; their inline
 					# values are arbitrary data and must never be walked as schemas.
-					for name, example in child.items():
-						if isinstance(example, dict) and "$ref" in example:
-							add_reference(example, path, (*location, key, name), scope, False)
+					# Swagger 2 examples are media-type maps of instance data.
+					if named_examples and isinstance(child, dict):
+						for name, example in child.items():
+							if isinstance(example, dict) and "$ref" in example:
+								add_reference(example, path, (*location, key, name), scope, False)
+				elif key in ("paths", "responses", "headers", "links", "callbacks", "content", "encoding", "parameters", "requestBodies", "securitySchemes", "pathItems") and isinstance(child, dict):
+					# Map labels are names, not object fields. For example a
+					# default response or a component named 'example' still
+					# contains Reference Objects that must be checked.
+					for name, entry in child.items():
+						walk_openapi(entry, path, (*location, key, name), scope, modern, named_examples)
 				else:
-					walk_openapi(child, path, (*location, key), scope, modern)
+					walk_openapi(child, path, (*location, key), scope, modern, named_examples)
 
 	for path, document in sorted(documents.items()):
 		scope = RAW_BASE + quote(str(path), safe="/")
 		if isinstance(document, dict) and ("openapi" in document or "swagger" in document):
-			walk_openapi(document, str(path), (), scope, str(document.get("openapi", "")).startswith("3.1"))
+			walk_openapi(document, str(path), (), scope, str(document.get("openapi", "")).startswith("3.1"), "openapi" in document)
 		else:
 			walk_schema(document, str(path), (), scope)
 
 	for label, reference, scope, schema in references:
 		uri = _canonical_uri(urljoin(scope, reference))
 		resource_uri, fragment = urldefrag(uri)
+		reference_parts = urlsplit(reference)
+		local_relative = scope.startswith(RAW_BASE) and not (reference_parts.scheme or reference_parts.netloc)
 		if uri in resources:
 			target = resources[uri]
 		elif resource_uri in resources:
@@ -166,7 +176,7 @@ def check_catalog_references(documents):
 			except (ValueError, UnicodeError) as error:
 				result.errors.append(f"{label}: unresolved fragment in {reference!r}: {error}")
 				continue
-		elif resource_uri.startswith(RAW_BASE):
+		elif resource_uri.startswith(RAW_BASE) or _canonical_uri(reference).startswith(RAW_BASE) or local_relative:
 			result.errors.append(f"{label}: missing catalog document for {reference!r} ({resource_uri})")
 			continue
 		else:

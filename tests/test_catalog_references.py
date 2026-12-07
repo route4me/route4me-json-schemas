@@ -62,6 +62,14 @@ class CatalogReferenceTests(unittest.TestCase):
 		self.assertIn("unresolved fragment", result.errors[0])
 		self.assertIn("target.json#/definitions/missing", result.errors[0])
 
+	def test_relative_paths_cannot_escape_the_catalog_as_external_references(self):
+		for reference in ("../../../Missing.json", "/Missing.json"):
+			with self.subTest(reference=reference):
+				result = check_catalog_references({"oa/root.json": {"$ref": reference}})
+				self.assertEqual(len(result.errors), 1)
+				self.assertIn("missing catalog document", result.errors[0])
+				self.assertEqual(result.external, [])
+
 	def test_invalid_pointer_tokens_and_scalar_targets_fail(self):
 		for reference in ("#/allOf/01", "#/allOf/-", "#/allOf/-1", "#/allOf/1", "#/definitions/a~2b", "#/title", "#unknown"):
 			with self.subTest(reference=reference):
@@ -168,3 +176,24 @@ class CatalogReferenceTests(unittest.TestCase):
 	def test_missing_reference_string_is_reported(self):
 		result = check_catalog_references({"root.json": {"$ref": 42}})
 		self.assertEqual(result.errors, ["root.json#/$ref: reference must be a string"])
+
+	def test_swagger_response_examples_are_instance_data(self):
+		result = check_catalog_references({"swagger.json": {
+			"swagger": "2.0",
+			"paths": {"/items": {"get": {"responses": {"200": {
+				"schema": {"$ref": "#/definitions/Item"},
+				"examples": {"application/json": {"$ref": "not-a-schema.json"}},
+			}}}}},
+			"definitions": {"Item": {"type": "object"}},
+		}})
+		self.assertEqual(result.errors, [])
+		self.assertEqual(result.external, [])
+
+	def test_openapi_map_labels_do_not_hide_references(self):
+		result = check_catalog_references({"API5/items.json": {
+			"openapi": "3.0.2",
+			"paths": {"/items": {"get": {"responses": {"default": {"$ref": "#/components/responses/example"}}}}},
+			"components": {"responses": {"example": {"$ref": "missing.json"}}},
+		}})
+		self.assertEqual(len(result.errors), 1)
+		self.assertIn("/components/responses/example/$ref", result.errors[0])
