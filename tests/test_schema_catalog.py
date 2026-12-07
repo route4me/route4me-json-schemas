@@ -2,6 +2,7 @@ import json
 from pathlib import Path
 import unittest
 
+from catalog_references import check_catalog_references, json_pointer
 from jsonschema import Draft4Validator
 from jsonschema.validators import validator_for
 from jsonschema_specifications import REGISTRY as METASCHEMAS
@@ -19,17 +20,19 @@ def load_catalog(root):
 			if any(part.startswith(".") for part in relative.parts):
 				continue
 			text = path.read_text(encoding="utf-8-sig")
-			# Legacy root, OA and Telematics schemas can omit the dialect.
-			in_catalog = len(relative.parts) == 1 or relative.parts[0] in ("oa", "Telematics")
-			if extension == "json" and not in_catalog and '"$schema"' not in text and not path.with_suffix(".dtd").is_file():
+			# These published directories include legacy schemas without $schema
+			# and API descriptions whose Reference Objects have checkout targets.
+			published = (
+				len(relative.parts) == 1 or relative.parts[0] in ("oa", "Telematics", "API5")
+				or extension == "dtd" or path.with_suffix(".dtd").is_file()
+			)
+			if not published and '"$schema"' not in text:
 				continue
 			try:
 				document = json.loads(text)
 			except ValueError as error:
 				raise ValueError(f"{relative.as_posix()}#: {error}") from error
-			if isinstance(document, dict) and ("swagger" in document or "openapi" in document):
-				continue
-			if in_catalog or extension == "dtd" or path.with_suffix(".dtd").is_file() or (isinstance(document, dict) and "$schema" in document):
+			if published or (isinstance(document, dict) and "$schema" in document):
 				documents[relative.as_posix()] = document
 	return documents
 
@@ -51,6 +54,8 @@ class SchemaCatalogTests(unittest.TestCase):
 		self.assertTrue(self.documents, "No published schemas found")
 		metaschemas = {}
 		for path, document in self.documents.items():
+			if isinstance(document, dict) and ("openapi" in document or "swagger" in document):
+				continue
 			with self.subTest(artifact=path):
 				dialect = dialect_for(path, document, self.documents)
 				self.assertIsInstance(dialect, str, f"{path}#/$schema: expected a dialect URI")
@@ -62,6 +67,14 @@ class SchemaCatalogTests(unittest.TestCase):
 					)
 				errors = []
 				for error in metaschemas[dialect].iter_errors(document):
-					pointer = "".join("/" + str(key).replace("~", "~0").replace("/", "~1") for key in error.absolute_path)
+					pointer = json_pointer(error.absolute_path)
 					errors.append(f"{path}#{pointer}: {error.message}")
-				self.assertFalse(errors, "\n".join(errors))
+				if errors:
+					self.fail("\n".join(errors))
+
+	def test_all_local_references_resolve_offline(self):
+		result = check_catalog_references(self.documents)
+		if result.external:
+			print("External references (not retrieved):\n" + "\n".join(result.external))
+		if result.errors:
+			self.fail("\n".join(result.errors))
