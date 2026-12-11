@@ -249,11 +249,12 @@
 			"description": "Service time (seconds)"
 		},
 		"custom_fields": {
-			"type": "array",
+			"type": ["array", "object"],
 			"items": {
 				"type": "string"
 			},
-			"description": "Any unrecognized fields from the original CSV upload will be found here",
+			"additionalProperties": { "type": "string" },
+			"description": "Custom field values, including unrecognized fields from a CSV upload. To update a route destination, send an object mapping field names to string values. This schema also accepts an array of strings.",
 			"title": "Custom Fields"
 		},
 		"custom_fields_str_json": {
@@ -267,7 +268,7 @@
 				"type": "string"
 			},
 			"title": "Custom fields configuration",
-			"description": "Configuration of the custom fields"
+			"description": "Optional array of strings. To update a destination's custom field values, you can omit this setting and send a request such as {\"custom_fields\":{\"Door\":\"North entrance\"}}."
 		},
 		"custom_fields_config_str_json": {
 			"type": "string",

@@ -18,6 +18,18 @@ def unique_keys(pairs):
 
 
 class AddressRequestTests(unittest.TestCase):
+	def test_destination_custom_field_values_without_configuration(self):
+		for extension in ("json", "dtd"):
+			with self.subTest(extension=extension):
+				schema = json.loads((ROOT / f"Address_request.{extension}").read_text())
+				validator = Draft4Validator(schema)
+				for fields in ({"Door": "North entrance"}, {}, ["legacy value"], []):
+					validator.validate({"custom_fields": fields})
+				for fields, path in (({"Door": 7}, ["custom_fields", "Door"]), ([7], ["custom_fields", 0])):
+					with self.assertRaises(ValidationError) as error:
+						validator.validate({"custom_fields": fields})
+					self.assertEqual(list(error.exception.absolute_path), path)
+
 	def test_strict_decoding_and_driver_skills(self):
 		for extension in ("json", "dtd"):
 			with self.subTest(extension=extension):
