@@ -16,6 +16,10 @@ class AddressResponseCustomConfigTests(unittest.TestCase):
 				validator = Draft4Validator(schema)
 				validator.validate({"route_destination_id": 123})
 				validator.validate({"custom_fields_config": None, "custom_fields_config_str_json": "null"})
+				validator.validate({"custom_fields_config": None, "custom_fields_config_str_json": None})
+				validator.validate({"custom_fields_config": {}, "custom_fields_config_str_json": "{}"})
+				errors = list(validator.iter_errors({"custom_fields_config_str_json": {}}))
+				self.assertEqual([list(error.absolute_path) for error in errors], [["custom_fields_config_str_json"]])
 				validator.validate({
 					"custom_fields": {"Delivery instructions": "Use side entrance"},
 					"custom_fields_config": None,

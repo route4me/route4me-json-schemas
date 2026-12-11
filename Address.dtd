@@ -458,10 +458,10 @@
 			"description": "Configuration for this address's custom fields, returned as an object with string values or null. Read custom_fields for the field values, which can be populated even when custom_fields_config is null."
 		},
 		"custom_fields_config_str_json": {
-			"type": "string",
+			"type": ["string", "null"],
 			"nullable": true,
 			"title": "Custom fields config JSON string",
-			"description": "JSON string representation of custom_fields_config. For example, the string \"null\" can accompany a null custom_fields_config."
+			"description": "A JSON string representing custom_fields_config, or null. A response with no configuration can also contain the string \"null\"."
 		},
 		"notes": {
 			"type": "array",
